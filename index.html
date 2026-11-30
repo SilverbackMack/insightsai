@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>InSight Digital | Websites for Bristol businesses, free mock-up first</title>
+<meta name="description" content="InSight Digital makes one-page websites (£150) and ready-to-post social media packs (£60) for small Bristol businesses. Free mock-up first. You only pay if you like it.">
+<meta property="og:title" content="Can customers see your business online? Free mock-up from InSight Digital">
+<meta property="og:description" content="One-page website £150. 12 social posts £60. Both £180. See your free mock-up before you pay.">
+<meta property="og:image" content="https://insightsai.uk/img/nails-desk.webp">
+<meta name="theme-color" content="#1E2733">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E0F11'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23F6F6F0' stroke-width='7'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23E5463B'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/lexend-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Lexend";font-style:normal;font-weight:100 900;font-display:swap;src:url("fonts/lexend-latin.woff2") format("woff2")}
+@font-face{font-family:"Public Sans";font-style:normal;font-weight:100 900;font-display:swap;src:url("fonts/public-sans-latin.woff2") format("woff2")}
+@font-face{font-family:"Public Sans";font-style:italic;font-weight:100 900;font-display:swap;src:url("fonts/public-sans-italic-latin.woff2") format("woff2")}
+
+:root{
+  --room:#1E2733;      /* the darkened exam room */
+  --room-2:#263140;
+  --room-3:#2E3A4A;
+  --text:#ECEDE7;
+  --mute:#B9BDC4;
+  --line:#3A4657;
+  --chart:#F6F6F0;     /* backlit chart */
+  --ink:#121212;
+  --ink-mute:#4F524A;
+  --red:#E5463B;       /* duochrome red */
+  --red-ink:#C2302A;
+  --green:#3DA864;     /* duochrome green */
+  --steel-1:#C9CED3;--steel-2:#6E747B;--steel-3:#2A2D32;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;overflow-x:clip;background:var(--room);scrollbar-color:var(--steel-2) var(--room)}
+body{font-family:"Public Sans",system-ui,sans-serif;font-size:17px;line-height:1.6;color:var(--text);background:var(--room);overflow-x:clip;caret-color:var(--red)}
+::selection{background:var(--red);color:#fff}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+@media(min-width:720px){.wrap{padding:0 32px}}
+h1,h2,h3{font-family:Lexend,sans-serif;font-weight:600;line-height:1.04;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(38px,6vw,80px)}
+.lede{font-size:clamp(17px,1.5vw,20px);color:var(--mute);max-width:56ch}
+.tick{width:20px;height:20px;flex:none;margin-top:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:8px;border:2px solid var(--ink);background:var(--ink);color:#fff;font:600 16px/1 "Public Sans",sans-serif;text-decoration:none;cursor:pointer;transition:transform .3s var(--ease),background .25s,color .25s,box-shadow .3s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 24px -10px rgba(0,0,0,.6)}
+.btn svg{width:18px;height:18px;transition:transform .3s var(--ease)}
+.btn:hover svg{transform:translateX(3px)}
+.btn.light{background:var(--chart);color:var(--ink);border-color:var(--chart)}
+.btn.ghost{background:transparent;color:var(--text);border-color:#4A4E55}
+.btn.ghost:hover{border-color:var(--text)}
+
+/* ---------- top bar ---------- */
+.bar{position:fixed;inset:0 0 auto;z-index:30;transition:background .35s,border-color .35s;border-bottom:1px solid transparent}
+.bar.edge{background:rgba(30,39,51,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Lexend,sans-serif;font-size:19px;letter-spacing:-.01em}
+.logo b{font-weight:700}.logo span{font-weight:400;color:var(--mute)}
+.logo svg{width:30px;height:30px;flex:none;color:var(--chart)}
+.bar .btn{min-height:44px;padding:0 18px;font-size:15px}
+
+/* ---------- hero: the exam room ---------- */
+.room{position:relative;padding:96px 0 80px;overflow:hidden;isolation:isolate}
+.room::before{content:"";position:absolute;left:50%;top:-10%;width:1400px;height:1200px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(246,246,240,.16),rgba(246,246,240,.05) 45%,transparent 75%);z-index:-1;pointer-events:none}
+.room::after{content:"";position:absolute;inset:auto 0 0;height:240px;background:linear-gradient(transparent,var(--room));z-index:-1}
+
+.lightbox{position:relative;max-width:980px;margin:0 auto;border-radius:10px;padding:14px;background:linear-gradient(180deg,#3B4656,#222B37);box-shadow:0 0 0 1px #4A5566,0 40px 80px -20px rgba(0,0,0,.8),0 0 140px rgba(246,246,240,.12)}
+.chart{position:relative;border-radius:4px;background:var(--chart);color:var(--ink);overflow:hidden;cursor:none;padding:56px 18px 34px;box-shadow:inset 0 0 60px rgba(255,255,255,.9),inset 0 0 0 1px rgba(0,0,0,.05)}
+@media(min-width:720px){.chart{padding:56px 56px 36px}}
+@media(hover:none){.chart{cursor:auto}}
+.chart::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 55% at 50% 35%,transparent 40%,rgba(0,0,0,.06));pointer-events:none}
+.rows{text-align:center;font-family:Lexend,sans-serif;font-weight:600;line-height:1.04;letter-spacing:.02em;text-transform:uppercase}
+.rows .r{position:relative;display:block;line-height:1.08}
+.rows .r i{position:absolute;right:0;top:50%;transform:translateY(-50%);font:500 11px/1 "Public Sans",sans-serif;letter-spacing:.06em;color:var(--ink-mute);font-style:normal;text-transform:none;display:none}
+@media(min-width:900px){.rows .r i{display:block}}
+.r1{font-size:clamp(72px,15vw,150px);letter-spacing:.06em}
+.r2{font-size:clamp(38px,7.6vw,84px);letter-spacing:.06em;margin-top:.12em}
+.r3{font-size:clamp(27px,5.2vw,56px);letter-spacing:.1em;margin-top:.24em}
+.r4{font-size:clamp(21px,3.9vw,42px);letter-spacing:.14em;margin-top:.42em}
+.r5{font-size:clamp(16px,2.4vw,25px);letter-spacing:.22em;margin-top:.8em;color:var(--red-ink)}
+.r6{font:500 clamp(12px,1.1vw,13px)/1.5 "Public Sans",sans-serif;text-transform:none;letter-spacing:.01em;max-width:36ch;margin:22px auto 0}
+/* blurred base + sharp magnified lens layer */
+.layer{transition:filter 1.6s var(--ease)}
+.chart .base{filter:blur(var(--fog,0px))}
+.chart .lens-layer{position:absolute;inset:0;padding:inherit;pointer-events:none;clip-path:circle(calc(var(--lr,0px) / 1.18) at var(--lx,50%) var(--ly,40%));transform-origin:var(--lx,50%) var(--ly,40%);transform:scale(1.18);transition:clip-path .5s var(--ease)}
+.ring{position:absolute;left:0;top:0;width:calc(var(--lr,0px)*2 + 28px);height:calc(var(--lr,0px)*2 + 28px);border-radius:50%;pointer-events:none;transform:translate(calc(var(--lx-px,0px) - 50%),calc(var(--ly-px,0px) - 50%));background:conic-gradient(from 210deg,var(--steel-1),var(--steel-2),#E9ECEF,var(--steel-2),var(--steel-1));-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 14px),#000 calc(100% - 13px));mask:radial-gradient(closest-side,transparent calc(100% - 14px),#000 calc(100% - 13px));box-shadow:0 12px 30px rgba(0,0,0,.35);opacity:0;transition:opacity .5s,width .5s var(--ease),height .5s var(--ease)}
+.ring.on{opacity:1}
+.ring::after{content:"";position:absolute;right:-30px;top:50%;width:34px;height:14px;border-radius:0 7px 7px 0;background:linear-gradient(var(--steel-1),var(--steel-2));transform:translateY(-50%)}
+.glare{position:absolute;left:0;top:0;width:calc(var(--lr,0px)*2);height:calc(var(--lr,0px)*2);border-radius:50%;pointer-events:none;transform:translate(calc(var(--lx-px,0px) - 50%),calc(var(--ly-px,0px) - 50%));background:radial-gradient(55% 40% at 32% 25%,rgba(255,255,255,.55),transparent 60%),radial-gradient(closest-side,transparent 88%,rgba(120,160,200,.18));opacity:0;transition:opacity .5s}
+.glare.on{opacity:1}
+
+.book{position:relative;max-width:640px;margin:44px auto 0;text-align:left}
+.book label{display:block;font:600 15px/1.3 "Public Sans",sans-serif;margin-bottom:10px}
+.book .field{display:flex;flex-wrap:wrap;gap:10px}
+.book input{flex:1 1 240px;min-height:54px;border:2px solid var(--ink);border-radius:8px;background:#fff;padding:0 16px;font:400 17px "Public Sans",sans-serif;color:var(--ink);transition:box-shadow .2s}
+.book input::placeholder{color:#686B63}
+.book input:focus{outline:none;box-shadow:0 0 0 4px rgba(229,70,59,.3)}
+.book input[aria-invalid=true]{border-color:var(--red)}
+.book .btn{flex:0 0 auto}
+@media(max-width:520px){.book .btn{flex:1 1 100%}}
+.book .err{display:none;color:#B3261E;font-size:15px;margin-top:8px}
+.book .err.show{display:block}
+.book .small{font-size:15px;color:var(--ink-mute);margin-top:12px}
+.dark .book label{color:var(--text)}
+.dark .book .err{color:#FF8A80}
+.prices-line{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;margin-top:26px;font:500 15px/1.4 "Public Sans",sans-serif;color:var(--ink-mute)}
+.prices-line b{color:var(--ink);font-weight:600}
+.hint{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:26px;color:var(--mute);font-size:14px}
+.hint svg{width:18px;height:18px}
+
+/* ---------- section rhythm ---------- */
+.sec{padding:110px 0}
+.sec-top{display:grid;gap:20px;margin-bottom:56px}
+@media(min-width:900px){.sec-top{grid-template-columns:1.1fr .9fr;align-items:end;gap:56px}}
+
+/* ---------- phoropter ---------- */
+.phoro-sec{position:relative}
+.phoro-sec .sec-top{text-align:left}
+.machine{position:relative;max-width:1000px;margin:0 auto;padding:30px 18px 28px;border-radius:220px 220px 60px 60px/200px 200px 60px 60px;background:linear-gradient(180deg,#3E4959,#232C38 70%);box-shadow:inset 0 2px 0 rgba(255,255,255,.12),inset 0 -10px 30px rgba(0,0,0,.5),0 60px 90px -40px rgba(0,0,0,.9)}
+@media(min-width:720px){.machine{padding:52px 56px 36px}}
+.machine .bridge{position:absolute;left:50%;top:22px;width:110px;height:46px;transform:translateX(-50%);border-radius:0 0 30px 30px;background:linear-gradient(#4A5566,#2A3340);box-shadow:inset 0 -2px 0 rgba(255,255,255,.06)}
+.eyes{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,3vw,40px)}
+.eye{position:relative}
+.wheel{position:relative;aspect-ratio:1;border-radius:50%;padding:7%;background:repeating-conic-gradient(from 0deg,#66707D 0deg 1.2deg,#2B3440 1.2deg 6deg),radial-gradient(#3E4856,#242C37);transform:rotate(var(--rot,0deg));box-shadow:0 0 0 2px #50555D,0 20px 40px -10px rgba(0,0,0,.8)}
+.wheel::before{content:"";position:absolute;inset:3.2%;border-radius:50%;background:radial-gradient(closest-side,transparent 92%,#1A222D 93%)}
+.aperture{position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;transform:rotate(calc(var(--rot,0deg) * -1));background:#fff;box-shadow:0 0 0 6px #18202A,0 0 0 9px var(--steel-2)}
+.aperture img{width:100%;height:100%;object-fit:cover;object-position:12% 0;filter:blur(var(--blur,0px))}
+.aperture .shine{position:absolute;inset:0;border-radius:50%;background:radial-gradient(50% 38% at 30% 24%,rgba(255,255,255,.5),transparent 60%);mix-blend-mode:screen;pointer-events:none}
+.listing{position:absolute;inset:0;display:grid;place-items:center;background:#E9EAE6;filter:blur(3.2px)}
+.listing .card{width:76%;background:#fff;border-radius:10px;padding:16px 16px 12px;box-shadow:0 2px 6px rgba(0,0,0,.08);font-size:12px;color:#333}
+.listing .card b{display:block;font:600 16px/1.2 "Public Sans",sans-serif;color:#111;margin-bottom:3px}
+.listing .stars{color:#62655D}
+.listing .row{display:flex;justify-content:space-between;border-top:1px solid #E6E6E2;padding-top:7px;margin-top:7px;color:#555}
+.listing .none{color:#B3261E;font-weight:600}
+.eye figcaption{display:flex;align-items:baseline;justify-content:center;gap:10px;margin-top:18px;text-align:center}
+.eye figcaption b{font:700 clamp(28px,4vw,44px)/1 Lexend,sans-serif}
+.eye figcaption span{font-size:clamp(13px,1.4vw,15px);color:#D3D6DC;max-width:22ch;text-align:left;line-height:1.35}
+.eye.two figcaption b{color:#5BD38A}
+.eye.one figcaption b{color:#FF958B}
+.controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px 28px;margin-top:30px;padding-top:24px;border-top:1px solid #455162}
+.dial{display:flex;align-items:center;gap:14px;flex:1 1 280px;max-width:420px;color:var(--mute);font:600 14px/1 "Public Sans",sans-serif}
+.dial input{flex:1;accent-color:var(--red);height:30px;cursor:pointer}
+.samples{display:flex;flex-wrap:wrap;gap:8px}
+.samples button{all:unset;cursor:pointer;min-height:44px;padding:0 16px;border-radius:8px;border:2px solid #4A4E55;color:var(--text);font:600 15px/44px "Public Sans",sans-serif;transition:background .25s,color .25s,border-color .25s}
+.samples button:hover{border-color:var(--text)}
+.samples button[aria-pressed=true]{background:var(--chart);color:var(--ink);border-color:var(--chart)}
+.samples button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.phoro-foot{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center;max-width:1000px;margin:32px auto 0}
+.phoro-foot p{color:var(--mute);font-size:15px;max-width:58ch}
+
+/* ---------- duochrome ---------- */
+.duo{display:grid;position:relative}
+@media(min-width:900px){.duo{grid-template-columns:1fr 1fr}}
+.half{position:relative;overflow:hidden;padding:110px 24px 90px;color:#0D0D0D;isolation:isolate}
+@media(min-width:720px){.half{padding:130px 56px 100px}}
+.half.r{background:var(--red)}.half.g{background:var(--green)}
+.half .rings{position:absolute;right:-18%;top:50%;width:min(90vw,640px);aspect-ratio:1;transform:translateY(-50%) scale(.6);border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 34px,rgba(0,0,0,.9) 34px 46px);opacity:0;z-index:-1;transition:transform 1.6s var(--ease),opacity 1.2s}
+.duo.in .rings{transform:translateY(-50%) scale(1);opacity:.14}
+.half h3{font-size:clamp(22px,2.4vw,28px);font-weight:600}
+.half .n{font:700 clamp(96px,14vw,184px)/.86 Lexend,sans-serif;letter-spacing:-.05em;margin:16px 0 26px}
+.half ul{list-style:none;display:grid;gap:12px;max-width:30ch}
+.half li{display:flex;gap:10px;font-size:18px;font-weight:500}
+.duo-head{position:absolute;left:0;right:0;top:34px;z-index:2;text-align:center;color:#0D0D0D;font:600 15px/1 "Public Sans",sans-serif;letter-spacing:.02em}
+.both{grid-column:1/-1;background:var(--room-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.both .wrap{display:grid;gap:20px;align-items:center;padding-top:34px;padding-bottom:34px}
+@media(min-width:860px){.both .wrap{grid-template-columns:auto 1fr auto;gap:40px}}
+.both .n{font:700 clamp(56px,7vw,84px)/1 Lexend,sans-serif;letter-spacing:-.04em}
+.both p{color:var(--mute);font-size:18px}
+.both p b{color:var(--text)}
+.price-intro{padding:110px 0 56px}
+
+/* ---------- posts ---------- */
+.posts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;perspective:1200px}
+@media(min-width:860px){.posts{grid-template-columns:repeat(4,1fr);gap:20px}}
+.posts img{border-radius:6px;box-shadow:0 30px 50px -24px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.06);transition:filter 1.3s var(--ease),transform 1.3s var(--ease),opacity 1.3s}
+.fog .posts img{filter:blur(14px) brightness(.6);transform:translateY(24px) rotateX(10deg);opacity:.5}
+.posts img:nth-child(2){transition-delay:.12s}.posts img:nth-child(3){transition-delay:.24s}.posts img:nth-child(4){transition-delay:.36s}
+.posts img:hover{transform:translateY(-8px) scale(1.03)}
+.posts-foot{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;margin-top:32px}
+.posts-foot p{color:var(--mute);max-width:52ch;font-size:15px}
+
+/* ---------- appointment ---------- */
+.appt-wrap{display:grid;gap:44px;align-items:center}
+@media(min-width:900px){.appt-wrap{grid-template-columns:.85fr 1.15fr;gap:72px}}
+.appt{background:var(--chart);color:var(--ink);border-radius:8px;overflow:hidden;box-shadow:0 50px 80px -30px rgba(0,0,0,.85),0 0 80px rgba(246,246,240,.06);transform:rotate(-2.2deg) translateY(10px);transition:transform 1.2s var(--ease)}
+.appt.in{transform:rotate(-1deg)}
+.appt:hover{transform:rotate(0)}
+.appt header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 26px;background:var(--ink);color:#fff;font:600 15px/1.2 "Public Sans",sans-serif}
+.appt header span{color:#BFC2BA;font-weight:400}
+.appt ol{list-style:none}
+.appt li{display:grid;grid-template-columns:92px 1fr;gap:16px;padding:22px 26px;border-top:1px dashed #C9CAC2}
+.appt li:first-child{border-top:0}
+.appt .when{font:600 13px/1.4 "Public Sans",sans-serif;color:var(--ink-mute);text-transform:uppercase;letter-spacing:.06em;padding-top:4px}
+.appt h3{font-size:21px;font-weight:600;margin-bottom:4px}
+.appt p{color:var(--ink-mute)}
+.appt li.done .when{color:#1F7342}
+
+/* ---------- faq ---------- */
+.faq{max-width:820px;border-top:2px solid var(--text)}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 4px;font:600 clamp(18px,1.8vw,21px)/1.3 Lexend,sans-serif;letter-spacing:-.01em;transition:color .2s}
+summary:hover{color:#fff}
+summary::-webkit-details-marker{display:none}
+summary svg{width:24px;height:24px;flex:none;transition:transform .4s var(--ease)}
+details[open] summary svg{transform:rotate(45deg)}
+details p{padding:0 4px 24px;color:var(--mute);max-width:64ch}
+
+/* ---------- final chart ---------- */
+.final{padding:80px 0 110px}
+.final .chart{cursor:auto;text-align:center}
+.final .rows .r1{font-size:clamp(52px,10vw,120px)}
+.final .rows .r2{font-size:clamp(30px,6vw,70px)}
+.final .rows .r3{font-size:clamp(20px,3.4vw,38px)}
+.honest{max-width:62ch;margin:40px auto 0;text-align:center;font-size:15px;color:var(--mute)}
+footer.foot{padding:28px 0 36px;font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+footer.foot .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+footer.foot .logo{font-size:16px}footer.foot .logo svg{width:24px;height:24px}
+
+/* reveal */
+.up{transition:transform 1.1s var(--ease),opacity 1.1s var(--ease)}
+.js .up:not(.in){transform:translateY(30px);opacity:.001}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .chart .base{filter:none}
+  .js .up:not(.in){transform:none;opacity:1}
+  .fog .posts img{filter:none;transform:none;opacity:1}
+  .wheel,.aperture{transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 32 32"><circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="3.5"/><circle cx="16" cy="16" r="4" fill="#E5463B"/><path d="M27 16h4" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></symbol>
+  <symbol id="tick" viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="arrow" viewBox="0 0 18 18"><path d="M3 9h11M10 4.5L14.5 9 10 13.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="#E5463B" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="lensico" viewBox="0 0 18 18"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.2 12.2L16 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+</svg>
+
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="InSight Digital, back to top"><svg aria-hidden="true"><use href="#mark"/></svg><b>InSight</b><span>Digital</span></a>
+    <a class="btn light" href="#book">Free mock-up</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="room">
+    <div class="wrap">
+      <div class="lightbox">
+        <div class="chart" id="chart">
+          <div class="layer base" id="base">
+            <h1 class="rows" aria-label="Can customers see your business online?">
+              <span class="r r1" aria-hidden="true">Can<i>6/60</i></span>
+              <span class="r r2" aria-hidden="true">customers<i>6/36</i></span>
+              <span class="r r3" aria-hidden="true">see your<i>6/18</i></span>
+              <span class="r r4" aria-hidden="true">business<i>6/12</i></span>
+              <span class="r r5" aria-hidden="true">online?<i>6/6</i></span>
+            </h1>
+            <p class="rows r6">If you can read this line, you don't need glasses. If customers can't find you on their phone, you might need a website.</p>
+          </div>
+          <div class="ring" id="ring"></div><div class="glare" id="glare"></div>
+
+          <form class="book" id="book" novalidate>
+            <label for="biz">Book your free eye test: tell me your business name</label>
+            <div class="field">
+              <input id="biz" name="biz" type="text" autocomplete="organization" placeholder="e.g. Kingswood Nails" required aria-describedby="biz-err biz-help">
+              <button class="btn" type="submit">Get my free mock-up <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+            </div>
+            <p class="err" id="biz-err" role="alert">Pop your business name in first, so I know who the mock-up is for.</p>
+            <p class="small" id="biz-help">This opens an email to Nathan with your business name filled in. Your mock-up arrives within a couple of days, made from your public Google info.</p>
+          </form>
+          <div class="prices-line"><span>Website <b>£150</b></span><span>12 social posts <b>£60</b></span><span>Both <b>£180</b></span><span>You only pay if you like it</span></div>
+        </div>
+      </div>
+      <p class="hint" id="hint"><svg aria-hidden="true"><use href="#lensico"/></svg><span>Move over the chart to look through the lens</span></p>
+    </div>
+  </section>
+
+  <section class="sec phoro-sec" id="clearer">
+    <div class="wrap">
+      <div class="sec-top up">
+        <h2>Which is clearer, one or two?</h2>
+        <p class="lede">Lens 1 is what most people see when they look you up: a name, some stars and not much else. Lens 2 is your own page, with your prices, photos, reviews, opening times and a button to book or call. Turn the dial.</p>
+      </div>
+      <div class="machine up" id="machine">
+        <div class="bridge" aria-hidden="true"></div>
+        <div class="eyes">
+          <figure class="eye one">
+            <div class="wheel"><div class="aperture">
+              <div class="listing" aria-hidden="true"><div class="card"><b>Your business</b><span class="stars">4.8 stars · 250 reviews</span>
+                <div class="row"><span>Website</span><span class="none">None</span></div>
+                <div class="row"><span>Prices</span><span>Not listed</span></div>
+                <div class="row"><span>Last post</span><span>March</span></div></div></div>
+              <span class="shine"></span></div></div>
+            <figcaption><b>1</b><span>How most people find you now</span></figcaption>
+          </figure>
+          <figure class="eye two">
+            <div class="wheel"><div class="aperture" id="ap2">
+              <img id="sampleImg" src="img/nails-desk.webp" alt="Sample one-page website for a made-up nail studio, Velvet and Gloss" width="1200" height="750">
+              <span class="shine"></span></div></div>
+            <figcaption><b>2</b><span>With your own InSight Digital website</span></figcaption>
+          </figure>
+        </div>
+        <div class="controls">
+          <div class="dial"><label for="sharp">Focus</label><input id="sharp" type="range" min="0" max="100" value="100"></div>
+          <div class="samples" role="group" aria-label="Choose a sample website">
+            <button type="button" aria-pressed="true" data-s="0">Nail salon</button>
+            <button type="button" aria-pressed="false" data-s="1">Barber</button>
+            <button type="button" aria-pressed="false" data-s="2">Café</button>
+          </div>
+        </div>
+      </div>
+      <div class="phoro-foot">
+        <p>These samples are for made-up businesses so you can see the style. Yours uses your own name, photos, prices and reviews.</p>
+        <a class="btn ghost" id="openSample" href="demo-nails/">Open the full sample <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="prices">
+    <div class="wrap price-intro">
+      <div class="sec-top up" style="margin-bottom:0">
+        <h2>Red or green? Both is fine.</h2>
+        <p class="lede">One-off prices, with no monthly plan to sign up to. You see the free mock-up first and only pay if you want it.</p>
+      </div>
+    </div>
+    <div class="duo" id="duo">
+      <div class="half r">
+        <span class="rings" aria-hidden="true"></span>
+        <h3>One-page website</h3>
+        <div class="n">£150</div>
+        <ul>
+          <li><svg class="tick" aria-hidden="true"><use href="#tick"/></svg>Your prices or menu, photos, reviews, map and opening times</li>
+          <li><svg class="tick" aria-hidden="true"><use href="#tick"/></svg>Works properly on phones</li>
+          <li><svg class="tick" aria-hidden="true"><use href="#tick"/></svg>Set up and put live for you</li>
+        </ul>
+      </div>
+      <div class="half g">
+        <span class="rings" aria-hidden="true"></span>
+        <h3>Social post pack</h3>
+        <div class="n">£60</div>
+        <ul>
+          <li><svg class="tick" aria-hidden="true"><use href="#tick"/></svg>12 ready-to-post images</li>
+          <li><svg class="tick" aria-hidden="true"><use href="#tick"/></svg>Captions written for you</li>
+          <li><svg class="tick" aria-hidden="true"><use href="#tick"/></svg>In your colours and style</li>
+        </ul>
+      </div>
+      <div class="both">
+        <div class="wrap">
+          <div class="n">£180</div>
+          <p><b>Both together, with a matching look.</b> The website and all 12 posts. You save £30.</p>
+          <a class="btn light" href="#book">Start with a free mock-up <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec fog" id="posts">
+    <div class="wrap">
+      <div class="sec-top up">
+        <h2>12 social posts you can upload straight away</h2>
+        <p class="lede">Images in your colours with the captions already written. Post them to Instagram or Facebook whenever you like, and your page stops looking quiet.</p>
+      </div>
+      <div class="posts" id="postGrid">
+        <img src="img/post-1.jpg" alt="Sample café post: Scone Saturday" loading="lazy" width="540" height="540">
+        <img src="img/post-2.jpg" alt="Sample café post: meet the team" loading="lazy" width="540" height="540">
+        <img src="img/post-3.jpg" alt="Sample café post: a customer review" loading="lazy" width="540" height="540">
+        <img src="img/post-4.jpg" alt="Sample café post: dogs welcome" loading="lazy" width="540" height="540">
+      </div>
+      <div class="posts-foot">
+        <p>Four of the twelve sample posts for The Copper Kettle, a made-up café.</p>
+        <a class="btn ghost" href="#book">Ask for a free sample post <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="how" style="padding-top:40px">
+    <div class="wrap appt-wrap">
+      <div class="up">
+        <h2>How your free mock-up works</h2>
+        <p class="lede" style="margin-top:20px">No forms to fill in and nothing technical for you to do. You don't pay anything until you've seen it.</p>
+      </div>
+      <div class="appt" id="appt">
+        <header>InSight Digital <span>Appointment card</span></header>
+        <ol>
+          <li><span class="when">Today</span><div><h3>Say yes</h3><p>Send me your business name. That's all I need to start.</p></div></li>
+          <li><span class="when">2 days</span><div><h3>Free mock-up</h3><p>I make it within a couple of days, from your public info.</p></div></li>
+          <li><span class="when">Your call</span><div><h3>You decide</h3><p>Like it? Pay and it goes live. Don't? No cost, no hassle.</p></div></li>
+          <li class="done"><span class="when">After</span><div><h3>Done</h3><p>Changes after launch are just a message away.</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="faq" style="padding-top:20px">
+    <div class="wrap">
+      <h2 class="up" style="margin-bottom:40px">Questions people ask at the counter</h2>
+      <div class="faq">
+        <details open><summary>What do you need from me?<svg aria-hidden="true"><use href="#plus"/></svg></summary><p>Just your business name to start. I build the mock-up from what's already public, like your Google listing. If you go ahead, you can send me better photos or any changes.</p></details>
+        <details><summary>What if I don't like the mock-up?<svg aria-hidden="true"><use href="#plus"/></svg></summary><p>Then you don't pay anything. No cost, no hassle and no awkward follow-ups.</p></details>
+        <details><summary>I already have a booking app. Do I still need this?<svg aria-hidden="true"><use href="#plus"/></svg></summary><p>Booking apps are great for bookings, but the page looks like the app, not like you. A website of your own shows your style, your reviews and everything else in one place, and the book button can go straight to your booking app.</p></details>
+        <details><summary>Can I make changes later?<svg aria-hidden="true"><use href="#plus"/></svg></summary><p>Yes. Changes after launch are just a message away.</p></details>
+        <details><summary>Who's behind InSight Digital?<svg aria-hidden="true"><use href="#plus"/></svg></summary><p>I'm Nathan, a Bristol local. I build these with the help of AI tools, then check and finish every page myself. The samples on this page are for made-up businesses, not real clients.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <div class="lightbox up">
+        <div class="chart">
+          <h2 class="rows" aria-label="Your free mock-up is waiting">
+            <span class="r r1" aria-hidden="true">Your</span>
+            <span class="r r2" aria-hidden="true">free mock-up</span>
+            <span class="r r3" aria-hidden="true">is waiting</span>
+          </h2>
+          <form class="book" id="book2" novalidate>
+            <label for="biz2">Your business name</label>
+            <div class="field">
+              <input id="biz2" name="biz" type="text" autocomplete="organization" placeholder="e.g. Kingswood Nails" required aria-describedby="biz2-err">
+              <button class="btn" type="submit">Get my free mock-up <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+            </div>
+            <p class="err" id="biz2-err" role="alert">Pop your business name in first, so I know who the mock-up is for.</p>
+            <p class="small">Or email <a href="mailto:hello@insightsai.uk?subject=Free%20mock-up%20please">hello@insightsai.uk</a></p>
+          </form>
+        </div>
+      </div>
+      <p class="honest">I'm Nathan, a Bristol local. I build these with the help of AI tools, then check and finish every page myself.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="logo" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg><b>InSight</b><span>Digital</span></a>
+    <span>Websites and social posts for Bristol businesses · <a href="mailto:hello@insightsai.uk">hello@insightsai.uk</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  var bar = document.getElementById('bar');
+  function edge(){ bar.classList.toggle('edge', scrollY > 10); }
+  addEventListener('scroll', edge, {passive:true}); edge();
+
+  /* ---- hero: blurred chart, sharp magnifying lens ---- */
+  var chart = document.getElementById('chart'), base = document.getElementById('base');
+  var ring = document.getElementById('ring'), glare = document.getElementById('glare');
+  var hint = document.getElementById('hint');
+  var lensLayer = base.cloneNode(true);
+  lensLayer.removeAttribute('id'); lensLayer.className = 'layer lens-layer'; lensLayer.setAttribute('aria-hidden','true');
+  lensLayer.querySelectorAll('[id],[aria-label]').forEach(function(n){ n.removeAttribute('id'); n.removeAttribute('aria-label'); });
+  lensLayer.querySelector('h1').outerHTML = lensLayer.querySelector('h1').outerHTML.replace(/^<h1/,'<div').replace(/h1>$/,'div>');
+  chart.insertBefore(lensLayer, ring);
+  var cs = getComputedStyle(chart);
+  lensLayer.style.padding = cs.padding;
+  lensLayer.style.height = base.offsetHeight + parseFloat(cs.paddingTop) + 'px';
+
+  var R = 0;
+  function radius(){ return Math.max(70, Math.min(150, chart.clientWidth * .16)); }
+  function place(x, y){
+    var top = base.offsetHeight + parseFloat(cs.paddingTop) + 10;
+    y = Math.min(y, top - 20);
+    chart.style.setProperty('--lx', x + 'px'); chart.style.setProperty('--ly', y + 'px');
+    chart.style.setProperty('--lx-px', x + 'px'); chart.style.setProperty('--ly-px', y + 'px');
+  }
+  function lensOn(on){
+    R = on ? radius() : 0;
+    chart.style.setProperty('--lr', R + 'px');
+    ring.classList.toggle('on', on); glare.classList.toggle('on', on);
+  }
+  if(!reduce){
+    chart.style.setProperty('--fog', '7px');
+    var userMoved = false, t0 = performance.now(), drift = true;
+    // the lens drifts across the chart on its own, then the chart comes into focus
+    function wander(t){
+      if(!drift) return;
+      var w = chart.clientWidth, h = base.offsetHeight;
+      var k = (t - t0) / 1000;
+      place(w/2 + Math.sin(k * 1.1) * w * .3, 80 + h * .38 + Math.sin(k * 2.2) * h * .26);
+      requestAnimationFrame(wander);
+    }
+    setTimeout(function(){ lensOn(true); requestAnimationFrame(wander); }, 350);
+    setTimeout(function(){ chart.style.setProperty('--fog', '0px'); }, 3200);
+    setTimeout(function(){ if(!userMoved){ drift = false; lensOn(false); if(!fine) hint.style.visibility = 'hidden'; } }, fine ? 60000 : 5200);
+    if(fine){
+      chart.addEventListener('pointermove', function(e){
+        var r = chart.getBoundingClientRect();
+        if(!userMoved){ userMoved = true; drift = false; }
+        lensOn(true); place(e.clientX - r.left, e.clientY - r.top);
+      });
+      chart.addEventListener('pointerleave', function(){ if(userMoved) lensOn(false); });
+      chart.querySelectorAll('form, .prices-line').forEach(function(n){
+        n.addEventListener('pointerenter', function(){ lensOn(false); chart.style.cursor = 'auto'; });
+        n.addEventListener('pointerleave', function(){ chart.style.cursor = ''; });
+      });
+    }
+  } else { hint.style.display = 'none'; }
+  addEventListener('resize', function(){ lensLayer.style.height = base.offsetHeight + parseFloat(cs.paddingTop) + 'px'; if(R) lensOn(true); });
+
+  /* ---- forms open a pre-filled email ---- */
+  function hook(form){
+    var input = form.querySelector('input'), err = form.querySelector('.err');
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var name = input.value.trim();
+      if(!name){ input.setAttribute('aria-invalid','true'); err.classList.add('show'); input.focus(); return; }
+      input.removeAttribute('aria-invalid'); err.classList.remove('show');
+      var body = 'Hi Nathan,\n\nPlease make a free mock-up for ' + name + '.\n\nBest way to reach me: \n\nThanks';
+      location.href = 'mailto:hello@insightsai.uk?subject=' + encodeURIComponent('Free mock-up for ' + name) + '&body=' + encodeURIComponent(body);
+    });
+    input.addEventListener('input', function(){ if(input.value.trim()){ input.removeAttribute('aria-invalid'); err.classList.remove('show'); } });
+  }
+  hook(document.getElementById('book')); hook(document.getElementById('book2'));
+
+  /* ---- phoropter: dial turns the wheels and focuses lens 2 ---- */
+  var machine = document.getElementById('machine'), dial = document.getElementById('sharp');
+  var ap2 = document.getElementById('ap2'), img = document.getElementById('sampleImg'), open = document.getElementById('openSample');
+  var wheels = machine.querySelectorAll('.wheel');
+  var touched = false;
+  function setFocus(v){
+    dial.value = v;
+    ap2.style.setProperty('--blur', ((100 - v) / 100 * 16).toFixed(1) + 'px');
+    wheels.forEach(function(w, i){ w.style.setProperty('--rot', (v * (i ? 2.4 : -1.6)) + 'deg'); });
+  }
+  dial.addEventListener('input', function(){ touched = true; setFocus(+dial.value); });
+  var samples = [
+    {src:'img/nails-desk.webp', href:'demo-nails/', alt:'Sample one-page website for a made-up nail studio, Velvet and Gloss'},
+    {src:'img/barber-desk.webp', href:'demo-barber/', alt:'Sample one-page website for a made-up barber, Northside Barber Co.'},
+    {src:'img/cafe-desk.webp', href:'demo/', alt:'Sample one-page website for a made-up café, The Copper Kettle'}
+  ];
+  function pull(){
+    if(reduce){ setFocus(100); return; }
+    var s = null; setFocus(0);
+    function step(t){ if(!s) s = t; var p = Math.min(1, (t - s) / 1400), e = 1 - Math.pow(1 - p, 4);
+      setFocus(Math.round(e * 100)); if(p < 1) requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  }
+  document.querySelectorAll('.samples button').forEach(function(b){
+    b.addEventListener('click', function(){
+      var s = samples[+b.dataset.s];
+      document.querySelectorAll('.samples button').forEach(function(x){ x.setAttribute('aria-pressed', x === b); });
+      img.src = s.src; img.alt = s.alt; open.href = s.href; pull();
+    });
+  });
+  // scrolling through the section turns the dial, until someone turns it by hand
+  if(!reduce){
+    setFocus(0);
+    addEventListener('scroll', function(){
+      if(touched) return;
+      var r = machine.getBoundingClientRect(), vh = innerHeight;
+      var p = Math.min(1, Math.max(0, (vh * .95 - r.top) / (r.height * .9)));
+      setFocus(Math.round(p * 100));
+    }, {passive:true});
+  } else setFocus(100);
+
+  /* ---- reveals ---- */
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:.2});
+  document.querySelectorAll('.up, #duo, #appt').forEach(function(n){ io.observe(n); });
+  var posts = document.getElementById('posts');
+  new IntersectionObserver(function(es, o){
+    es.forEach(function(e){ if(e.isIntersecting){ posts.classList.remove('fog'); o.disconnect(); } });
+  }, {threshold:.3}).observe(document.getElementById('postGrid'));
+})();
+</script>
+</body>
+</html>
