@@ -1,0 +1,41 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Northside Barber Co. | Sampletown</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111214;--steel:#1d2024;--brass:#c9a46a;--paper:#f1ede6}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,sans-serif;color:var(--paper);background:var(--ink);line-height:1.6}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 6vw;position:absolute;width:100%;z-index:2}
+nav b{font-family:"Bebas Neue",sans-serif;font-size:28px;letter-spacing:.06em}nav a{color:var(--paper);text-decoration:none;margin-left:22px;font-weight:600;font-size:14px}
+.hero{min-height:88vh;display:flex;align-items:center;padding:90px 6vw 40px;background:repeating-linear-gradient(135deg,#ffffff05 0 14px,transparent 14px 28px),radial-gradient(circle at 80% 30%,#3a3126,var(--ink) 65%)}
+.hero h1{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:clamp(56px,11vw,130px);line-height:.9;margin:0 0 18px;letter-spacing:.01em}
+.hero h1 span{color:var(--brass)}.hero p{font-size:18px;max-width:500px;color:#bdb6aa}
+.btn{display:inline-block;background:var(--brass);color:var(--ink);padding:14px 28px;border-radius:6px;text-decoration:none;font-weight:700;margin:12px 10px 0 0;text-transform:uppercase;letter-spacing:.06em;font-size:14px}
+.btn.ghost{background:transparent;color:var(--paper);border:2px solid var(--paper)}
+section{padding:80px 6vw}h2{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:56px;margin:0 0 24px;letter-spacing:.02em}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2px;background:#2b2e33}
+.card{background:var(--steel);padding:26px}
+.card h3{margin:0 0 4px;font-size:18px}.card .p{color:var(--brass);font-weight:700;font-size:22px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;background:var(--paper);color:var(--ink)}
+.quote{font-size:24px;font-weight:600;line-height:1.35}
+.visit{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:30px;border-top:2px solid var(--brass)}
+.visit h3{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:30px;color:var(--brass);margin:0 0 6px}
+footer{padding:24px 6vw;font-size:13px;opacity:.6}
+@media(max-width:700px){.split{grid-template-columns:1fr}nav a{display:none}}
+</style></head><body>
+<nav><b>Northside Barber Co.</b><div><a href="#prices">Prices</a><a href="#about">About</a><a href="#visit">Visit</a></div></nav>
+<div class="hero"><div><h1>Sharp cuts.<br><span>No fuss.</span></h1>
+<p>Skin fades, beard trims and hot towel shaves on Sample Street. Walk in, or book your chair online.</p>
+<a class="btn" href="#visit">Book a chair</a><a class="btn ghost" href="#prices">Prices</a></div></div>
+<section id="prices"><h2>Prices</h2><div class="menu">
+<div class="card"><h3>Skin fade</h3><div class="p">£18</div><p>Clean fade, styled and finished.</p></div>
+<div class="card"><h3>Scissor cut</h3><div class="p">£16</div><p>Classic cut, any length.</p></div>
+<div class="card"><h3>Beard trim</h3><div class="p">£10</div><p>Shape-up, line-up and hot towel.</p></div>
+<div class="card"><h3>Kids' cut</h3><div class="p">£12</div><p>Under 12s, any day of the week.</p></div>
+</div></section>
+<section id="about" class="split"><div><h2>Your local chair</h2><p>Three barbers, good music and a proper chat. We've been cutting on Sample Street for eight years and we still remember how you like it.</p></div>
+<div><p class="quote">"Best fade in town. In and out in 25 minutes and it looks spot on."</p><p>★★★★★ Google review</p></div></section>
+<section id="visit" class="visit"><div><h3>Find us</h3><p>4 Sample Street<br>Sampletown</p></div>
+<div><h3>Opening times</h3><p>Mon–Fri 9am–7pm<br>Sat 8am–5pm<br>Sun closed</p></div>
+<div><h3>Book</h3><p>01234 567892<br>Walk-ins welcome</p></div></section>
+<footer>Demo website for a made-up business, made by InSight Digital.</footer>
+</body></html>
