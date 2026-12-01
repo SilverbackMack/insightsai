@@ -259,17 +259,17 @@ footer.foot nav a{text-decoration:none}footer.foot nav a:hover{color:var(--text)
 
 /* ---------- portfolio ---------- */
 .work{display:grid;gap:22px}
-@media(min-width:900px){.work{grid-template-columns:1fr 1fr;gap:28px}}
+@media(min-width:1040px){.work{grid-template-columns:repeat(3,1fr);gap:24px}}
 .site{display:flex;flex-direction:column;text-decoration:none;border-radius:10px;overflow:hidden;background:var(--room-2);border:1px solid var(--line);transition:transform .45s var(--ease),border-color .3s,box-shadow .45s var(--ease)}
 .site:hover{transform:translateY(-6px);border-color:#5B6778;box-shadow:0 40px 70px -34px rgba(0,0,0,.9)}
 .site .shot{position:relative;padding:30px 14px 0;background:linear-gradient(180deg,#3B4656,#2A3442)}
 .site .shot::before{content:"";position:absolute;left:16px;top:12px;width:42px;height:8px;background:radial-gradient(circle at 4px 4px,#FF958B 3.5px,transparent 4px),radial-gradient(circle at 21px 4px,#F2C94C 3.5px,transparent 4px),radial-gradient(circle at 38px 4px,#5BD38A 3.5px,transparent 4px)}
 .site .shot img{border-radius:6px 6px 0 0;box-shadow:0 -1px 0 rgba(255,255,255,.08)}
-.site .info{display:grid;gap:8px;padding:24px 24px 26px}
+.site .info{display:flex;flex-direction:column;gap:8px;flex:1;padding:24px 24px 26px}
 .site .k{font:600 13px/1 "Public Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#7FE0A3}
 .site h3{font-size:24px}
 .site p{color:var(--mute);font-size:16px}
-.site .go{display:inline-flex;align-items:center;gap:8px;margin-top:6px;font-weight:600}
+.site .go{display:inline-flex;align-items:center;gap:8px;margin-top:auto;padding-top:6px;font-weight:600}
 .site .go svg{width:18px;height:18px;transition:transform .3s var(--ease)}
 .site:hover .go svg{transform:translateX(3px)}
 
@@ -385,7 +385,7 @@ footer.foot nav a{text-decoration:none}footer.foot nav a:hover{color:var(--text)
     <div class="wrap">
       <div class="sec-top up">
         <h2>Real sites I've built</h2>
-        <p class="lede">The samples above are for made-up businesses. These two are real, live websites, built and looked after by me.</p>
+        <p class="lede">The samples above are for made-up businesses. These are real, live websites, built and looked after by me.</p>
       </div>
       <div class="work">
         <a class="site up" href="https://www.inhousesa.org" target="_blank" rel="noopener">
@@ -395,6 +395,10 @@ footer.foot nav a{text-decoration:none}footer.foot nav a:hover{color:var(--text)
         <a class="site up" href="https://www.optimenwellbeing.com" target="_blank" rel="noopener">
           <div class="shot"><img src="img/work-optimen.webp" alt="Homepage of OptiMen Wellbeing: Stronger. Longer. Better." width="1200" height="750" loading="lazy"></div>
           <div class="info"><span class="k">Content website</span><h3>OptiMen Wellbeing</h3><p>A men's health brand with plain-English guides on fitness, nutrition, sleep and mindset, plus an interactive health quiz and a free downloadable checklist.</p><span class="go">Visit optimenwellbeing.com <svg aria-hidden="true"><use href="#arrow"/></svg></span></div>
+        </a>
+        <a class="site up" href="https://www.aiwithzeph.com" target="_blank" rel="noopener">
+          <div class="shot"><img src="img/work-aiwithzeph.webp" alt="Homepage of AI with Zeph: AI that actually saves you time" width="1200" height="750" loading="lazy"></div>
+          <div class="info"><span class="k">Lead-generation website</span><h3>AI with Zeph</h3><p>A practical AI channel with 60-second tutorials, free starter kits to download, a prompt playbook and a tested toolkit, built to grow an email list.</p><span class="go">Visit aiwithzeph.com <svg aria-hidden="true"><use href="#arrow"/></svg></span></div>
         </a>
       </div>
     </div>
@@ -498,7 +502,7 @@ footer.foot nav a{text-decoration:none}footer.foot nav a:hover{color:var(--text)
         <details><summary>I already have a booking app. Do I still need this?<svg aria-hidden="true"><use href="#plus"/></svg></summary><p>Booking apps are great for bookings, but the page looks like the app, not like you. A website of your own shows your style, your reviews and everything else in one place, and the book button can go straight to your booking app.</p></details>
         <details><summary>Can I make changes later?<svg aria-hidden="true"><use href="#plus"/></svg></summary><p>Yes. Changes after launch are just a message away.</p></details>
         <details><summary>Do you only work with Bristol businesses?<svg aria-hidden="true"><use href="#plus"/></svg></summary><p>No. I'm based in Bristol, but everything is done online, so I work with small businesses wherever they are.</p></details>
-        <details><summary>Who's behind InSight Digital?<svg aria-hidden="true"><use href="#plus"/></svg></summary><p>I'm Nathan, based in Bristol. I build these with the help of AI tools, then check and finish every page myself. The nail salon, barber and café samples are made-up businesses. The two sites under "Real sites I've built" are real.</p></details>
+        <details><summary>Who's behind InSight Digital?<svg aria-hidden="true"><use href="#plus"/></svg></summary><p>I'm Nathan, based in Bristol. I build these with the help of AI tools, then check and finish every page myself. The nail salon, barber and café samples are made-up businesses. The sites under "Real sites I've built" are real.</p></details>
       </div>
     </div>
   </section>
