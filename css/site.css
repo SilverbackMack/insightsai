@@ -170,3 +170,19 @@ footer.foot nav a{text-decoration:none}footer.foot nav a:hover{color:var(--text)
   .js .up:not(.in){transform:none;opacity:1}
   html{scroll-behavior:auto}
 }
+
+/* ---------- portfolio ---------- */
+.work{display:grid;gap:22px}
+@media(min-width:900px){.work{grid-template-columns:1fr 1fr;gap:28px}}
+.site{display:flex;flex-direction:column;text-decoration:none;border-radius:10px;overflow:hidden;background:var(--room-2);border:1px solid var(--line);transition:transform .45s var(--ease),border-color .3s,box-shadow .45s var(--ease)}
+.site:hover{transform:translateY(-6px);border-color:#5B6778;box-shadow:0 40px 70px -34px rgba(0,0,0,.9)}
+.site .shot{position:relative;padding:30px 14px 0;background:linear-gradient(180deg,#3B4656,#2A3442)}
+.site .shot::before{content:"";position:absolute;left:16px;top:12px;width:42px;height:8px;background:radial-gradient(circle at 4px 4px,#FF958B 3.5px,transparent 4px),radial-gradient(circle at 21px 4px,#F2C94C 3.5px,transparent 4px),radial-gradient(circle at 38px 4px,#5BD38A 3.5px,transparent 4px)}
+.site .shot img{border-radius:6px 6px 0 0;box-shadow:0 -1px 0 rgba(255,255,255,.08)}
+.site .info{display:grid;gap:8px;padding:24px 24px 26px}
+.site .k{font:600 13px/1 "Public Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#7FE0A3}
+.site h3{font-size:24px}
+.site p{color:var(--mute);font-size:16px}
+.site .go{display:inline-flex;align-items:center;gap:8px;margin-top:6px;font-weight:600}
+.site .go svg{width:18px;height:18px;transition:transform .3s var(--ease)}
+.site:hover .go svg{transform:translateX(3px)}

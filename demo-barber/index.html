@@ -6,7 +6,8 @@
 *{box-sizing:border-box}body{margin:0;font-family:Inter,sans-serif;color:var(--paper);background:var(--ink);line-height:1.6}
 nav{display:flex;justify-content:space-between;align-items:center;padding:18px 6vw;position:absolute;width:100%;z-index:2}
 nav b{font-family:"Bebas Neue",sans-serif;font-size:28px;letter-spacing:.06em}nav a{color:var(--paper);text-decoration:none;margin-left:22px;font-weight:600;font-size:14px}
-.hero{min-height:88vh;display:flex;align-items:center;padding:90px 6vw 40px;background:repeating-linear-gradient(135deg,#ffffff05 0 14px,transparent 14px 28px),radial-gradient(circle at 80% 30%,#3a3126,var(--ink) 65%)}
+.hero{min-height:88vh;display:flex;align-items:center;padding:90px 6vw 40px;background:linear-gradient(90deg,#111214f5 0%,#111214d9 38%,#11121440 78%),url(../img/photo-barber.webp) 65% center/cover var(--ink)}
+@media(max-width:700px){.hero{background:linear-gradient(#111214cc,#111214eb),url(../img/photo-barber.webp) 65% center/cover var(--ink)}}
 .hero h1{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:clamp(56px,11vw,130px);line-height:.9;margin:0 0 18px;letter-spacing:.01em}
 .hero h1 span{color:var(--brass)}.hero p{font-size:18px;max-width:500px;color:#bdb6aa}
 .btn{display:inline-block;background:var(--brass);color:var(--ink);padding:14px 28px;border-radius:6px;text-decoration:none;font-weight:700;margin:12px 10px 0 0;text-transform:uppercase;letter-spacing:.06em;font-size:14px}
