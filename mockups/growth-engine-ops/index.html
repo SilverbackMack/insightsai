@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Growth Engine Ops | Outgrown your spreadsheets? (page mock-up)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..900;1,62..125,300..900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --petrol:#0C2B36;
+  --petrol-deep:#071D25;
+  --petrol-soft:#16404E;
+  --paper:#F2F6F3;
+  --ink:#10222A;
+  --sheet-green:#1E7B50;
+  --amber:#FFB01F;
+  --steel:#B9CCD2;
+  --err:#E5484D;
+  --line:rgba(242,246,243,.16);
+  --font:"Archivo","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--petrol);color:var(--paper);font-family:var(--font);font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.wrap{width:min(1180px,100% - 48px);margin-inline:auto}
+h1,h2,h3{font-stretch:118%;font-weight:800;line-height:1.02;letter-spacing:-.02em;margin:0}
+p{margin:0}
+
+/* mock-up banner */
+.mock{background:var(--petrol-deep);font-size:13.5px;padding:9px 16px;text-align:center;color:var(--steel);position:relative;z-index:30}
+.mock b{color:var(--paper);font-weight:600}
+.ph{display:inline-block;border:1.5px dashed var(--amber);color:var(--amber);border-radius:6px;padding:1px 8px;font-size:.82em;font-weight:500;white-space:nowrap}
+
+/* top bar */
+.top{position:absolute;left:0;right:0;z-index:20;padding:22px 0}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.logo{font-stretch:120%;font-weight:800;font-size:17px;line-height:1;letter-spacing:-.01em;text-decoration:none}
+.logo i{font-style:normal;color:var(--amber)}
+.tel{font-weight:600;text-decoration:none;font-size:16px}
+.tel span{color:var(--steel);font-weight:400;margin-right:8px}
+
+/* stage: the spreadsheet that becomes an engine */
+.stage{height:270vh;position:relative}
+.pin{position:sticky;top:0;height:100vh;min-height:620px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center}
+.pin::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(60% 70% at 74% 52%,rgba(255,176,31,calc(var(--p,0)*.16)),transparent 70%),
+  radial-gradient(50% 60% at 72% 50%,var(--petrol-soft),transparent 75%);pointer-events:none}
+.pitch{position:relative;z-index:5;padding-left:max(24px,calc((100vw - 1180px)/2));padding-right:24px;padding-top:40px}
+.pitch h1{font-size:clamp(44px,5.6vw,88px)}
+.pitch h1 span{display:block}
+.pitch h1 span + span{color:var(--amber)}
+.pitch .who{margin-top:26px;font-size:clamp(18px,1.5vw,22px);max-width:30em;color:var(--paper)}
+.pitch .who strong{font-weight:700}
+.cta-row{margin-top:34px;display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center}
+.btn{display:inline-block;background:var(--amber);color:var(--ink);font-weight:800;font-stretch:112%;text-decoration:none;padding:17px 26px;border-radius:4px;font-size:17px;border:0;cursor:pointer;font-family:inherit;box-shadow:0 6px 0 #B77700;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(2px);box-shadow:0 4px 0 #B77700}
+.btn:active{transform:translateY(6px);box-shadow:0 0 0 #B77700}
+.small{font-size:15px;color:var(--steel)}
+
+.scene-col{position:relative;height:100%;min-width:0}
+.scene{width:640px;height:640px;position:absolute;left:50%;top:50%;margin:-320px 0 0 -320px;perspective:1400px;transform:scale(var(--fit,1))}
+.world{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.chrome{position:absolute;left:50%;top:50%;width:608px;height:372px;margin:-208px 0 0 -304px;background:#DDE6E1;border-radius:8px 8px 3px 3px;box-shadow:0 60px 80px -20px rgba(0,0,0,.55);transform:translateZ(-2px)}
+.chrome .bar{height:30px;background:var(--sheet-green);border-radius:8px 8px 0 0;color:#fff;font-size:12.5px;font-weight:600;padding:6px 12px;white-space:nowrap;overflow:hidden}
+.chrome .fx{height:24px;background:#fff;margin:5px 16px 0;border:1px solid #C3CFC9;font-size:11.5px;color:#55666D;padding:3px 8px;font-stretch:88%;white-space:nowrap;overflow:hidden}
+.cell{position:absolute;left:50%;top:50%;width:70px;height:28px;margin:-14px 0 0 -35px;border-radius:2px;font-size:10.5px;font-stretch:80%;line-height:28px;padding:0 5px;white-space:nowrap;overflow:hidden;color:var(--ink);
+  background:color-mix(in oklab,var(--from,#fff),var(--to,var(--amber)) calc(var(--e,0)*100%));will-change:transform}
+.cell b{font-weight:600;opacity:calc(1 - var(--e,0)*2.5)}
+.cell.hd{--from:#CFE5D8}
+.cell.bad{--from:#FBD5D6}
+.cell.bad b{color:#B4232A}
+.cell.warn{--from:#FFF0B8}
+.gear{position:absolute;left:50%;top:50%;border-radius:50%;border:10px solid var(--c);opacity:calc(var(--p,0)*var(--p,0));transform-style:preserve-3d}
+.gear::before,.gear::after{content:"";position:absolute;left:50%;top:50%;background:var(--c)}
+.gear::before{width:100%;height:8px;margin:-4px 0 0 -50%;box-shadow:0 0 0 0 transparent}
+.gear::after{width:8px;height:100%;margin:-50% 0 0 -4px}
+.hub{position:absolute;left:50%;top:50%;width:34%;height:34%;margin:-17% 0 0 -17%;border-radius:50%;background:var(--petrol);border:8px solid var(--c);z-index:2}
+.cap{position:absolute;left:0;right:0;bottom:max(18px,4vh);text-align:center;font-size:15px;color:var(--steel);z-index:6;padding:0 16px}
+.cap span{display:block;transition:opacity .4s}
+.cap .after{position:absolute;left:0;right:0;top:0;opacity:0;color:var(--paper);font-weight:600}
+.is-engine .cap .before{opacity:0}
+.is-engine .cap .after{opacity:1}
+
+/* the sheet section */
+.sheet-sec{background:var(--paper);color:var(--ink);padding:clamp(72px,10vw,140px) 0}
+.sheet-sec h2{font-size:clamp(34px,4.4vw,64px);max-width:14em}
+.sheet-sec .lead{margin-top:20px;max-width:36em;font-size:20px}
+.sheet{margin-top:48px;border:1px solid #BFCCC5;background:#fff;font-size:clamp(17px,1.6vw,22px);box-shadow:14px 14px 0 var(--sheet-green)}
+.row{display:grid;grid-template-columns:54px 1fr minmax(0,34%);border-top:1px solid #D5DFDA}
+.row:first-child{border-top:0;background:#E4EEE8;font-size:14px;font-weight:600;color:#4B5D63}
+.row > *{padding:16px 18px;border-left:1px solid #D5DFDA;min-width:0}
+.row > :first-child{border-left:0;background:#E4EEE8;color:#4B5D63;font-size:14px;text-align:center;padding-inline:4px;font-weight:600}
+.row .fix{color:var(--sheet-green);font-weight:600}
+.row .sym{font-weight:500}
+
+/* process */
+.proc{padding:clamp(72px,10vw,140px) 0}
+.proc h2{font-size:clamp(34px,4.4vw,64px);max-width:13em}
+.steps{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:s}
+.steps li{counter-increment:s;padding:26px 24px 8px 0;border-top:3px solid var(--amber);position:relative;margin-right:10px}
+.steps li::before{content:counter(s);position:absolute;top:-23px;left:0;width:44px;height:44px;border-radius:50%;background:var(--amber);color:var(--ink);font-weight:800;display:grid;place-items:center;font-size:19px}
+.steps .when{display:block;margin-top:22px;color:var(--amber);font-weight:700;font-size:15px}
+.steps h3{font-size:24px;margin-top:6px;font-stretch:108%}
+.steps p{margin-top:10px;color:var(--steel);font-size:16.5px}
+
+/* about + cost */
+.about{padding:0 0 clamp(72px,10vw,140px)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,90px);align-items:start}
+.photo{aspect-ratio:4/5;border:2px dashed var(--amber);border-radius:6px;display:grid;place-items:center;text-align:center;color:var(--amber);font-size:16px;padding:24px;background:repeating-linear-gradient(135deg,transparent 0 14px,rgba(255,176,31,.05) 14px 28px);transform:rotate(-2deg)}
+.about h2{font-size:clamp(30px,3.6vw,52px)}
+.about p{margin-top:20px;max-width:34em}
+.about p.quiet{color:var(--steel)}
+.sum{margin-top:40px;background:#fff;color:var(--ink);border-radius:3px;font-size:17px;max-width:560px;box-shadow:12px 12px 0 var(--amber)}
+.sum div{display:flex;justify-content:space-between;gap:16px;padding:14px 18px;border-top:1px solid #D5DFDA}
+.sum div:first-child{border-top:0}
+.sum div b{font-weight:800;white-space:nowrap}
+.sum div.me{background:#FFF3D1;font-weight:600}
+.said{margin-top:56px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.said div{border:1.5px dashed var(--amber);border-radius:6px;padding:22px;color:var(--amber);font-size:16px}
+
+/* enquiry */
+.ask{background:var(--amber);color:var(--ink);padding:clamp(64px,9vw,120px) 0}
+.ask .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,90px)}
+.ask h2{font-size:clamp(36px,4.6vw,68px)}
+.ask .lead{margin-top:20px;font-size:20px;max-width:26em}
+.ask dl{margin:36px 0 0;display:grid;grid-template-columns:auto 1fr;gap:8px 20px;font-size:17px}
+.ask dt{font-weight:800}
+.ask dd{margin:0}
+form{background:var(--petrol);color:var(--paper);padding:clamp(24px,3.4vw,40px);border-radius:6px;box-shadow:0 30px 60px -20px rgba(7,29,37,.6)}
+label{display:block;font-weight:600;font-size:15.5px;margin-top:18px}
+label:first-child{margin-top:0}
+input,select{display:block;width:100%;margin-top:7px;background:var(--petrol-deep);border:1.5px solid var(--petrol-soft);color:var(--paper);font:inherit;font-size:17px;padding:13px 14px;border-radius:4px}
+input:focus,select:focus{border-color:var(--amber);outline:0}
+form .btn{width:100%;margin-top:26px;text-align:center}
+form .small{margin-top:16px;text-align:center}
+.sent{display:none;margin-top:18px;padding:14px;border:1.5px dashed var(--amber);color:var(--amber);border-radius:6px;font-size:15.5px}
+.sent.on{display:block}
+
+footer{background:var(--petrol-deep);color:var(--steel);font-size:14.5px;padding:30px 0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between}
+
+@media (max-width:900px){
+  body{font-size:17px}
+  .tel span{display:none}
+  .stage{height:240vh}
+  .pin{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-items:start;min-height:0;height:100svh}
+  .pitch{padding:78px 20px 0}
+  .pitch h1{font-size:clamp(36px,10.4vw,56px)}
+  .pitch .who{margin-top:14px;font-size:16.5px}
+  .cta-row{margin-top:18px}
+  .cta-row .small{display:none}
+  .btn{padding:14px 20px;font-size:16px}
+  .scene-col{min-height:0;overflow:visible}
+  .cap{font-size:13.5px;bottom:12px}
+  .row{grid-template-columns:34px 1fr}
+  .row > .fix{grid-column:2;border-top:1px dashed #D5DFDA;padding-top:10px}
+  .row:first-child > :last-child{display:none}
+  .sheet{box-shadow:8px 8px 0 var(--sheet-green)}
+  .steps{grid-template-columns:1fr;gap:44px}
+  .about .wrap,.ask .wrap,.said{grid-template-columns:1fr}
+  .photo{max-width:300px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .stage{height:auto}
+  .pin{position:relative}
+}
+</style>
+</head>
+<body>
+
+<div class="mock"><b>Page mock-up for Growth Engine Ops</b>, made by InSight Digital. Words and facts are taken from growthengineops.com. Anything in a <span class="ph">dashed box</span> is a placeholder for Darren to supply.</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Growth Engine Ops">Growth Engine Ops<i>.</i></a>
+    <a class="tel" href="tel:03301334290"><span>Talk to Darren</span>0330 133 4290</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="stage" id="stage" aria-label="Introduction">
+  <div class="pin" id="pin">
+    <div class="pitch">
+      <h1><span>Your operations partner.</span><span>Part of your team.</span></h1>
+      <p class="who">For growing businesses that have <strong>outgrown their spreadsheets</strong>. I turn the files, workarounds and "ask Sam, he knows" into one system that runs without you chasing it.</p>
+      <div class="cta-row">
+        <a class="btn" href="#review">Book a free 30-minute Ops Review</a>
+        <span class="small">No obligation. No hard sell.</span>
+      </div>
+    </div>
+    <div class="scene-col">
+      <div class="scene" id="scene" aria-hidden="true">
+        <div class="world" id="world">
+          <div class="chrome" id="chrome">
+            <div class="bar">Orders_FINAL_v7_USE THIS ONE (2).xlsx</div>
+            <div class="fx">fx &nbsp; =VLOOKUP(B14,'Old sheet DO NOT DELETE'!A:F,6,FALSE)</div>
+          </div>
+        </div>
+      </div>
+      <p class="cap"><span class="before">How the business runs today. Keep scrolling.</span><span class="after">Same business, same people. Now it's an engine.</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="sheet-sec">
+  <div class="wrap">
+    <h2>Five signs the spreadsheet has stopped coping</h2>
+    <p class="lead">Spreadsheets are brilliant for getting started. Then the business grows, and the file that got you here starts holding you back. If two or more of these sound familiar, it's time.</p>
+    <div class="sheet" role="table" aria-label="Signs and what I do about them">
+      <div class="row" role="row"><span></span><span role="columnheader">What it looks like</span><span role="columnheader">What I put in its place</span></div>
+      <div class="row" role="row"><span>1</span><span class="sym" role="cell">There are three versions of the same file and nobody is sure which one is right.</span><span class="fix" role="cell">One source of truth the whole team works from.</span></div>
+      <div class="row" role="row"><span>2</span><span class="sym" role="cell">One person knows how it all works. When they're off, things stop.</span><span class="fix" role="cell">Processes written down in plain English, so anyone can pick them up.</span></div>
+      <div class="row" role="row"><span>3</span><span class="sym" role="cell">The same numbers get typed into two or three places by hand.</span><span class="fix" role="cell">Systems that talk to each other, so it's entered once.</span></div>
+      <div class="row" role="row"><span>4</span><span class="sym" role="cell">You find out something's gone wrong when a customer tells you.</span><span class="fix" role="cell">Simple reporting that flags problems before they reach a customer.</span></div>
+      <div class="row" role="row"><span>5</span><span class="sym" role="cell">You're the one holding it together, usually in the evenings.</span><span class="fix" role="cell">A partner in your corner who takes operations off your plate.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="proc">
+  <div class="wrap">
+    <h2>From first call to a 90-day plan in under a week</h2>
+    <ol class="steps">
+      <li><span class="when">30 minutes, free</span><h3>Ops Review call</h3><p>You show me how things run today. I ask the awkward questions and tell you honestly what I'd fix first.</p></li>
+      <li><span class="when">Within 24 hours</span><h3>Operations audit</h3><p>A clear picture of where time, money and information are leaking, in plain English.</p></li>
+      <li><span class="when">Within 72 hours</span><h3>Your 90-day plan</h3><p>What gets replaced, what stays, in what order, and what it will take from your team.</p></li>
+      <li><span class="when">From day one</span><h3>Part of your team</h3><p>Your own workspace, a dedicated channel and regular reporting. I do the work alongside you, not a report about it.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="about">
+  <div class="wrap">
+    <div class="photo">Your photo:<br>Darren, at work with a client or at his desk</div>
+    <div>
+      <h2>Senior operations experience, without the senior salary</h2>
+      <p>I'm Darren McGuire. I've spent more than 20 years in operations across financial services, energy, retail, automotive and e-commerce, usually brought in at the point a business is outgrowing the way it runs.</p>
+      <p class="quiet">I work in plain English, I won't just tell you what you want to hear, and I measure success by whether your business moves forward, not by the size of the report.</p>
+      <div class="sum" aria-label="Cost comparison">
+        <div><span>Full-time Operations Director</span><b>£60,000+ a year</b></div>
+        <div class="me"><span>Growth Engine Ops, monthly plan</span><b>from £750 a month</b></div>
+        <div><span>Commitment</span><b>rolling 30 days</b></div>
+      </div>
+      <div class="said">
+        <div>Placeholder: a short quote from a client who moved off spreadsheets, with their name and business.</div>
+        <div>Placeholder: one real result, for example hours saved a week or errors cut, once you have a figure you're happy to publish.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ask" id="review">
+  <div class="wrap">
+    <div>
+      <h2>Show me the spreadsheet. I'll show you the plan.</h2>
+      <p class="lead">Book a free 30-minute Ops Review. You'll leave with an honest view of what to fix first, whether or not we work together.</p>
+      <dl>
+        <dt>Call</dt><dd><a href="tel:03301334290">0330 133 4290</a></dd>
+        <dt>Email</dt><dd><a href="mailto:help@growthengineops.com">help@growthengineops.com</a></dd>
+        <dt>Hours</dt><dd>Monday to Friday, 9am to 6pm</dd>
+        <dt>Where</dt><dd>In person across Wiltshire and around 60 miles of Swindon. Remote across the UK.</dd>
+      </dl>
+    </div>
+    <form id="form" novalidate>
+      <label>Your name<input name="name" autocomplete="name" required></label>
+      <label>Business name<input name="business" autocomplete="organization"></label>
+      <label>Email or phone<input name="contact" required></label>
+      <label>What's creaking the most?
+        <select name="topic">
+          <option>Too many spreadsheets and versions</option>
+          <option>Everything depends on one person</option>
+          <option>Double entry and manual admin</option>
+          <option>No clear view of the numbers</option>
+          <option>Not sure, I just know it's not working</option>
+        </select>
+      </label>
+      <button class="btn" type="submit">Request my free Ops Review</button>
+      <p class="small">No obligation. No hard sell.</p>
+      <p class="sent" id="sent" role="status">Mock-up only: nothing was sent. On the live page this lands in Darren's inbox and feeds the follow-up automations he already has.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Growth Engine Ops is a trading name of Darren McGuire, sole trader. Swindon, Wiltshire.</span>
+    <span>Mock-up by InSight Digital, insightsai.uk</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var world=document.getElementById('world'),scene=document.getElementById('scene'),
+      stage=document.getElementById('stage'),pin=document.getElementById('pin'),chrome=document.getElementById('chrome');
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var COLS=8,ROWS=10,CW=72,CH=30;
+  var text=[
+    ['Order','Customer','Status','Owner','Due','Invoice','Stock','Notes'],
+    ['1041','Harlow & Co','sent?','Sam','12/03','#REF!','14','ask Sam'],
+    ['1042','Pennine Ltd','SENT','Sam','13-Mar','paid','#N/A','see v6'],
+    ['1042','Pennine Ltd','sent','Jo','3/13','??','9','duplicate?'],
+    ['1043','A. Whitcombe','on hold','','asap','#REF!','0','chase!!'],
+    ['1044','Brook Dental','Sent','Sam','14/03','draft','22','in email'],
+    ['1045','Kestrel Fit','','Jo','??','#VALUE!','3','ring them'],
+    ['1046','Orchard Cafe','done-ish','Me','15/03','paid','#N/A','old price'],
+    ['1047','T Marsh','SENT','Sam','15/03','','7','check Jo'],
+    ['TOTAL','','','','','#DIV/0!','55?','do not sort']
+  ];
+  /* three meshing gears; teeth counts sum to 80 cells */
+  var gears=[{n:36,x:-123,y:30,z:0,c:'#FFB01F'},{n:24,z:26,c:'#B9CCD2'},{n:20,z:52,c:'#3FB57D'}];
+  var PITCH=4.456;gears.forEach(function(g){g.r=g.n*PITCH;g.p=2*Math.PI/g.n;});
+  var phi=-35*Math.PI/180,psi=60*Math.PI/180;
+  gears[1].x=gears[0].x+(gears[0].r+gears[1].r)*Math.cos(phi);gears[1].y=gears[0].y+(gears[0].r+gears[1].r)*Math.sin(phi);
+  gears[2].x=gears[1].x+(gears[1].r+gears[2].r)*Math.cos(psi);gears[2].y=gears[1].y+(gears[1].r+gears[2].r)*Math.sin(psi);
+  gears[0].a0=phi;gears[0].dir=1;
+  gears[1].a0=phi+Math.PI+gears[1].p/2;gears[1].dir=-1;
+  var fB=(psi-gears[1].a0)/gears[1].p;fB-=Math.floor(fB);
+  gears[2].a0=psi+Math.PI-gears[2].p*(0.5-fB);gears[2].dir=1;
+  gears.forEach(function(g){
+    var el=document.createElement('div');el.className='gear';el.style.setProperty('--c',g.c);
+    var d=(g.r-12)*2;el.style.width=el.style.height=d+'px';el.style.margin=(-d/2)+'px 0 0 '+(-d/2)+'px';
+    el.innerHTML='<div class="hub"></div>';world.appendChild(el);g.el=el;
+  });
+  var cells=[],order=[];
+  for(var i=0;i<COLS*ROWS;i++)order.push(i);
+  /* deterministic shuffle so teeth come from all over the sheet */
+  var seed=7;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647;}
+  for(i=order.length-1;i>0;i--){var j=Math.floor(rnd()*(i+1)),t=order[i];order[i]=order[j];order[j]=t;}
+  var slot=0;
+  for(var r=0;r<ROWS;r++)for(var c=0;c<COLS;c++){
+    var el=document.createElement('div'),tx=text[r][c];
+    el.className='cell'+(r===0?' hd':'')+(/^#/.test(tx)?' bad':'')+(/\?|!!/.test(tx)?' warn':'');
+    el.innerHTML='<b>'+tx+'</b>';world.appendChild(el);
+    var k=order[slot++],g,idx;
+    if(k<36){g=gears[0];idx=k;}else if(k<60){g=gears[1];idx=k-36;}else{g=gears[2];idx=k-60;}
+    el.style.setProperty('--to',g.c);
+    cells.push({el:el,gx:(c-(COLS-1)/2)*CW,gy:(r-(ROWS-1)/2)*CH+22,g:g,idx:idx,delay:rnd()*.35});
+  }
+  function ease(x){return x<0?0:x>1?1:x*x*(3-2*x);}
+  var p=reduce?1:0,mx=0,my=0,tmx=0,tmy=0;
+  function fit(){
+    var col=scene.parentNode,s=Math.min(col.clientWidth/660,col.clientHeight/660,1.15);
+    scene.style.setProperty('--fit',s.toFixed(3));
+  }
+  function onScroll(){
+    if(reduce)return;
+    var total=stage.offsetHeight-innerHeight,y=-stage.getBoundingClientRect().top;
+    p=Math.max(0,Math.min(1,y/(total*.82)));
+  }
+  addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',function(){fit();onScroll();});
+  addEventListener('pointermove',function(e){tmx=(e.clientX/innerWidth-.5);tmy=(e.clientY/innerHeight-.5);});
+  function frame(now){
+    var t=now/1000;mx+=(tmx-mx)*.06;my+=(tmy-my)*.06;
+    var E=ease(p);
+    pin.style.setProperty('--p',E.toFixed(3));pin.classList.toggle('is-engine',p>.9);
+    world.style.transform='rotateX('+(48-28*E-my*10)+'deg) rotateZ('+(-22*(1-E)+mx*6*(1-E))+'deg) rotateY('+(mx*14*E)+'deg)';
+    chrome.style.opacity=Math.max(0,1-p*3.2);
+    var spin=reduce?0:t*0.5;
+    gears.forEach(function(g){g.a=g.a0+g.dir*spin*36/g.n;
+      g.el.style.transform='translate3d('+g.x+'px,'+g.y+'px,'+(g.z*E)+'px) rotate('+g.a+'rad)';});
+    for(var i=0;i<cells.length;i++){
+      var c=cells[i],e=ease((p-c.delay*.9)/(1-.35*.9)),g=c.g,th=g.a+c.idx*g.p;
+      var x=c.gx+(g.x+g.r*Math.cos(th)-c.gx)*e,y=c.gy+(g.y+g.r*Math.sin(th)-c.gy)*e;
+      var z=Math.sin(Math.PI*e)*(90+c.delay*260)+g.z*e;
+      var rot=th*e+(1-e)*e*(c.delay-.17)*8;
+      c.el.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,'+z.toFixed(1)+'px) rotate('+rot.toFixed(3)+'rad) scale('+(1-.6*e).toFixed(3)+','+(1-.4*e).toFixed(3)+')';
+      c.el.style.setProperty('--e',e.toFixed(2));
+    }
+    if(!reduce)requestAnimationFrame(frame);
+  }
+  fit();onScroll();requestAnimationFrame(frame);
+  document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();document.getElementById('sent').classList.add('on');});
+})();
+</script>
+<script data-goatcounter="https://insightsai.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
