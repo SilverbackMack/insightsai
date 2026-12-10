@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Through the Looking Glass | Home page mock-up</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#faf8f6;--card:#fff;--ink:#27332f;--soft:#5d6a65;--sage:#5f7f6f;--sage-d:#3f5c4e;--mist:#e8efe9;--clay:#c98a63;--sand:#f1e8dd;--line:#e4ddd3}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);line-height:1.65;font-size:17px}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:600;line-height:1.12;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(36px,5.4vw,62px)}
+h2{font-size:clamp(28px,3.6vw,42px);margin-bottom:14px}
+h3{font-size:22px;margin-bottom:8px}
+p{margin:0 0 14px}
+a{color:var(--sage-d)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+section{padding:84px 0}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--clay);margin-bottom:12px}
+.lead{font-size:19px;color:var(--soft);max-width:640px}
+.btn{display:inline-block;background:var(--sage-d);color:#fff;padding:15px 28px;border-radius:999px;text-decoration:none;font-weight:700;font-size:16px;border:2px solid var(--sage-d)}
+.btn:hover{background:#34503f}
+.btn.light{background:#fff;color:var(--sage-d);border-color:#fff}
+.textlink{font-weight:700;text-decoration:none;border-bottom:2px solid var(--clay);padding-bottom:2px;margin-left:22px}
+/* placeholder marker */
+.tbc{background:#fff6d9;border:1.5px dashed #d9a520;border-radius:6px;padding:1px 7px;font-style:normal;font-weight:600;color:#6b4e00;font-size:.92em;white-space:normal}
+.note{background:#27332f;color:#f3efe8;font-size:14px;text-align:center;padding:9px 16px}
+.note .tbc{font-size:13px}
+/* nav */
+header{position:sticky;top:0;z-index:10;background:rgba(250,248,246,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{font-family:"Fraunces",Georgia,serif;font-size:22px;font-weight:600;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand svg{flex:none}
+.nav nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;margin-left:26px}
+.nav nav a.btn{color:#fff;padding:10px 20px;font-size:15px}
+/* hero */
+.hero{padding:64px 0 72px}
+.hero .grid{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}
+.hero h1 em{font-style:italic;color:var(--sage)}
+.hero .lead{margin:20px 0 28px}
+.where{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;padding:0;list-style:none}
+.where li{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14.5px;font-weight:600;display:flex;align-items:center;gap:8px}
+.where li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--clay)}
+.photo{position:relative;border-radius:28px;background:linear-gradient(150deg,#dfe9e1,#f1e8dd 60%,#ecd9c8);display:flex;align-items:flex-end;justify-content:flex-start;overflow:hidden;min-height:260px}
+.photo::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 72% 28%,rgba(255,255,255,.75),transparent 42%)}
+.photo span{position:relative;margin:16px;background:rgba(255,255,255,.88);border-radius:10px;padding:7px 12px;font-size:13px;font-weight:600;color:var(--soft)}
+.hero .photo{aspect-ratio:4/5;border-radius:200px 200px 28px 28px}
+/* signs */
+.signs{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:36px}
+.sign{background:var(--paper);border-radius:20px;padding:24px}
+.sign svg{margin-bottom:12px}
+.sign h3{font-size:19px}
+.sign p{font-size:15.5px;color:var(--soft);margin:0}
+.small{font-size:14.5px;color:var(--soft);margin-top:26px;max-width:720px}
+/* explain */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:36px}
+.method{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:34px}
+.method .tag{display:inline-block;background:var(--mist);color:var(--sage-d);font-weight:700;font-size:13px;border-radius:999px;padding:4px 12px;margin-bottom:14px}
+.method ul{padding-left:20px;margin:14px 0 0;color:var(--soft)}
+.method li{margin-bottom:6px}
+/* where band */
+.band{background:var(--mist)}
+.band .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center}
+.band .photo{aspect-ratio:5/4}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.split div{background:#fff;border-radius:18px;padding:20px}
+.split b{display:block;font-family:"Fraunces",Georgia,serif;font-size:19px;margin-bottom:4px}
+.split p{font-size:15.5px;color:var(--soft);margin:0}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:40px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;counter-increment:s;position:relative}
+.step::before{content:counter(s);display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--sage-d);color:#fff;font-family:"Fraunces",Georgia,serif;font-size:19px;margin-bottom:14px}
+.step p{font-size:15.5px;color:var(--soft);margin:0 0 10px}
+.step .meta{font-size:13.5px;font-weight:700;color:var(--sage-d)}
+.fees{margin-top:26px;background:var(--sand);border-radius:22px;padding:26px 30px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.fees p{margin:0;max-width:640px}
+/* about + trust */
+.about{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.about .grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}
+.about .photo{aspect-ratio:1/1;border-radius:50%;align-items:center;justify-content:center}
+.trust{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px;padding:0;list-style:none}
+.trust li{display:flex;gap:10px;align-items:flex-start;background:var(--paper);border-radius:14px;padding:13px 15px;font-size:15.5px}
+.trust svg{flex:none;margin-top:3px}
+/* quotes */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+.quote{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px}
+.quote .q{font-family:"Fraunces",Georgia,serif;font-size:44px;line-height:.6;color:var(--clay)}
+.quote p{margin:10px 0 12px}
+.quote small{color:var(--soft);font-weight:600}
+/* faq */
+.faq{max-width:780px}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{font-weight:700;font-size:18px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";color:var(--clay);font-size:24px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin:12px 0 0;color:var(--soft)}
+/* cta */
+.cta{background:var(--sage-d);color:#fff;border-radius:32px;padding:56px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.cta h2{color:#fff}
+.cta p{color:#dbe7df}
+.contact{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.contact li{background:rgba(255,255,255,.1);border-radius:14px;padding:13px 16px;font-size:15.5px}
+.contact b{display:block;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:#bcd2c4}
+.contact a{color:#fff}
+footer{padding:36px 0 110px;font-size:14px;color:var(--soft)}
+footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.mbar{display:none}
+@media(max-width:900px){
+  section{padding:60px 0}
+  .hero{padding:36px 0 52px}
+  .hero .grid,.band .grid,.about .grid,.cta,.two{grid-template-columns:1fr;gap:32px}
+  .hero .photo{aspect-ratio:4/3;border-radius:28px;order:-1}
+  .cards,.steps{grid-template-columns:1fr 1fr}
+  .quotes{grid-template-columns:1fr}
+  .about .photo{max-width:240px}
+  .nav nav a:not(.btn){display:none}
+  .cta{padding:34px 24px;border-radius:24px}
+  .textlink{display:inline-block;margin:18px 0 0}
+}
+@media(max-width:560px){
+  body{font-size:16px}
+  .cards,.steps,.split,.trust{grid-template-columns:1fr}
+  .brand{font-size:18px}
+  .nav nav a.btn{display:none}
+  .hero .btn{display:block;text-align:center}
+  .mbar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(250,248,246,.96);border-top:1px solid var(--line);padding:10px 16px}
+  .mbar .btn{display:block;text-align:center;padding:13px}
+}
+</style>
+</head>
+<body>
+<div class="note">Home page mock-up for Through the Looking Glass, by InSight Digital. Anything shown <span class="tbc">like this</span> is a placeholder for you to confirm, and photo panels would use your own photos.</div>
+
+<header><div class="wrap nav">
+  <a class="brand" href="#top">
+    <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true"><ellipse cx="15" cy="15" rx="9.5" ry="12.5" stroke="#3f5c4e" stroke-width="2"/><path d="M10.5 11c1.2-2.6 3-4 5-4.4" stroke="#c98a63" stroke-width="2" stroke-linecap="round"/></svg>
+    Through the Looking Glass</a>
+  <nav><a href="#help">How it helps</a><a href="#steps">What happens</a><a href="#nikki">About Nikki</a><a href="#faq">Questions</a><a class="btn" href="#book">Book a free consultation</a></nav>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap grid">
+  <div>
+    <div class="eyebrow">Child development sessions in Berkshire</div>
+    <h1>Helping your child feel <em>steadier</em>, calmer and more confident.</h1>
+    <p class="lead">Gentle movement and music programmes for children who are bright and capable but find reading, attention, coordination or big feelings harder than they should be.</p>
+    <a class="btn" href="#book">Book a free consultation</a><a class="textlink" href="#steps">See what happens</a>
+    <ul class="where">
+      <li>Sessions in the barn studio, Bere Court Farm, RG8 8HT</li>
+      <li>Short daily exercises done at home</li>
+      <li>First consultation is free</li>
+    </ul>
+  </div>
+  <div class="photo"><span>Your photo: Nikki in the barn studio</span></div>
+</div></div>
+
+<section class="signs" id="help"><div class="wrap">
+  <div class="eyebrow">Does this sound familiar?</div>
+  <h2>Bright child, but some things are a daily struggle</h2>
+  <p class="lead">Parents usually get in touch because of one or more of these.</p>
+  <div class="cards">
+    <div class="sign"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#5f7f6f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5c3-1 6-1 9 1 3-2 6-2 9-1v13c-3-1-6-1-9 1-3-2-6-2-9-1z"/><path d="M12 6.5v13"/></svg><h3>Reading and writing</h3><p>Losing their place, tiring quickly, or avoiding books and handwriting.</p></div>
+    <div class="sign"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#5f7f6f" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/></svg><h3>Attention</h3><p>Finding it hard to sit still, listen or follow instructions in class.</p></div>
+    <div class="sign"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#5f7f6f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="2"/><path d="M5 9l7-1 7 1M12 8v7l-4 6M12 15l4 6"/></svg><h3>Coordination</h3><p>Clumsiness, poor balance, or trouble with bikes, balls and buttons.</p></div>
+    <div class="sign"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#5f7f6f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4C19 15.6 12 20 12 20z"/></svg><h3>Big feelings</h3><p>Meltdowns, worry or overwhelm that seem out of proportion.</p></div>
+  </div>
+  <p class="small">These programmes support development and learning. They are not a medical diagnosis or treatment, and Nikki will always say if she thinks another kind of help would suit your child better.</p>
+</div></section>
+
+<section><div class="wrap">
+  <div class="eyebrow">The two programmes, in plain English</div>
+  <h2>What INPP and Johansen IAS actually are</h2>
+  <p class="lead">Both are gentle, drug-free and done mostly at home in a few minutes a day.</p>
+  <div class="two">
+    <div class="method">
+      <span class="tag">Movement</span>
+      <h3>The INPP Method</h3>
+      <p>Babies are born with automatic movements called primitive reflexes. They normally fade in the first year or so as the brain matures. When some linger, a child can have to work much harder at balance, sitting still, reading and writing.</p>
+      <p>The INPP programme is a set of slow, simple floor exercises that give the body a second chance to work through those early stages.</p>
+      <ul><li>About 10 to 20 minutes a day at home</li><li>No equipment needed</li><li>Reviewed with Nikki every 4 to 8 weeks</li></ul>
+    </div>
+    <div class="method">
+      <span class="tag">Listening</span>
+      <h3>Johansen IAS</h3>
+      <p>Some children hear perfectly well but find it hard to process what they hear, which can affect speech, spelling, following instructions and coping with noisy rooms.</p>
+      <p>Johansen Individualised Auditory Stimulation is a listening programme. Your child listens to specially prepared music through headphones at home, tailored to their own listening test results.</p>
+      <ul><li>Around <span class="tbc">10 minutes</span> of listening a day</li><li>Music is adjusted as your child progresses</li><li>Regular reviews with Nikki</li></ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap grid">
+  <div class="photo"><span>Your photo: the barn studio</span></div>
+  <div>
+    <div class="eyebrow">Where it happens</div>
+    <h2>In the barn studio, and at home</h2>
+    <p>Parents often ask which it is, so here it is simply.</p>
+    <div class="split">
+      <div><b>At the barn studio</b><p>Your child's assessment and review sessions take place with Nikki in a calm, private studio at Bere Court Farm, Berkshire, RG8 8HT. <span class="tbc">Parking and directions</span></p></div>
+      <div><b>At home</b><p>The short daily exercises or listening are done at home with you, in between reviews. Nikki shows you exactly what to do.</p></div>
+    </div>
+    <p class="small"><span class="tbc">Areas covered, e.g. Reading, Pangbourne, Newbury and nearby</span></p>
+  </div>
+</div></section>
+
+<section id="steps"><div class="wrap">
+  <div class="eyebrow">What happens next</div>
+  <h2>Four clear steps, starting with a free chat</h2>
+  <div class="steps">
+    <div class="step"><h3>Free consultation</h3><p>A relaxed call about your child and what you are noticing. No obligation, and you will know whether this is likely to help.</p><div class="meta">By phone or video, <span class="tbc">20 minutes</span></div></div>
+    <div class="step"><h3>Assessment</h3><p>Nikki looks at balance, coordination, reflexes and, where relevant, listening, through simple activities. Nothing invasive, and you stay with your child.</p><div class="meta">At the barn studio, <span class="tbc">about 90 minutes</span></div></div>
+    <div class="step"><h3>Personal programme</h3><p>You get a plan made for your child, with 10 to 20 minutes of daily exercises to do at home, and a clear explanation of the findings.</p><div class="meta">At home, daily</div></div>
+    <div class="step"><h3>Regular reviews</h3><p>You come back every 4 to 8 weeks so Nikki can check progress and move the programme on.</p><div class="meta">At the barn studio, <span class="tbc">programme length</span></div></div>
+  </div>
+  <div class="fees">
+    <p><b>Fees.</b> The first consultation is free. <span class="tbc">Assessment from £X, reviews £X each</span> or, if you prefer, "Nikki will talk you through fees on the call, with no pressure to go ahead."</p>
+    <a class="btn" href="#book">Book a free consultation</a>
+  </div>
+</div></section>
+
+<section class="about" id="nikki"><div class="wrap grid">
+  <div class="photo"><span>Your photo: Nikki</span></div>
+  <div>
+    <div class="eyebrow">Meet Nikki</div>
+    <h2>Someone you can trust with your child</h2>
+    <p>I'm Nicola Boughton-Smith, known as Nikki, a trauma-informed Neurodevelopmental Practitioner with over 15 years' experience of working with children and families. <span class="tbc">Two or three sentences in your own words about why you do this work</span></p>
+    <ul class="trust">
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3f5c4e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span>INPP Certified practitioner <span class="tbc">year / licence no.</span></span></li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3f5c4e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Johansen IAS provider</span></li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3f5c4e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span>SpLD specialist</span></li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3f5c4e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Trauma-informed practice</span></li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3f5c4e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span><span class="tbc">Enhanced DBS check, date</span></span></li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3f5c4e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span><span class="tbc">Insurance details</span></span></li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3f5c4e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span><span class="tbc">Safeguarding training and policy link</span></span></li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3f5c4e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span>A parent or carer stays for every session <span class="tbc">confirm</span></span></li>
+    </ul>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="eyebrow">What parents say</div>
+  <h2>In parents' own words</h2>
+  <p class="lead">Three short comments from families, shared with their permission, would sit here.</p>
+  <div class="quotes">
+    <div class="quote"><div class="q">“</div><p><span class="tbc">Parent comment 1, shared with permission</span></p><small><span class="tbc">Parent of a 7-year-old, Reading</span></small></div>
+    <div class="quote"><div class="q">“</div><p><span class="tbc">Parent comment 2, shared with permission</span></p><small><span class="tbc">First name or initials, area</span></small></div>
+    <div class="quote"><div class="q">“</div><p><span class="tbc">Parent comment 3, shared with permission</span></p><small><span class="tbc">First name or initials, area</span></small></div>
+  </div>
+</div></section>
+
+<section id="faq" style="padding-top:0"><div class="wrap faq">
+  <div class="eyebrow">Common questions</div>
+  <h2>Things parents ask before booking</h2>
+  <details open><summary>What ages do you work with?</summary><p><span class="tbc">Age range, e.g. from 7 years upwards</span></p></details>
+  <details><summary>Does my child need a diagnosis or a referral?</summary><p><span class="tbc">e.g. No. Many families come without one. Your answer here.</span></p></details>
+  <details><summary>How long before we see a difference?</summary><p><span class="tbc">Your honest, typical timescale, e.g. programme usually runs around 12 months</span></p></details>
+  <details><summary>Do I stay with my child during sessions?</summary><p><span class="tbc">Your answer here</span></p></details>
+  <details><summary>How much does it cost?</summary><p>The first consultation is free. <span class="tbc">Fees, or "shared on the call"</span></p></details>
+</div></section>
+
+<section id="book" style="padding-top:0"><div class="wrap"><div class="cta">
+  <div>
+    <h2>Start with a free, friendly chat</h2>
+    <p>Tell Nikki what you are noticing and ask anything you like. There is no obligation and no pressure, and you will come away knowing whether an assessment is worth doing.</p>
+    <a class="btn light" href="#book">Book a free consultation</a>
+  </div>
+  <ul class="contact">
+    <li><b>Phone</b><span class="tbc">Phone number</span></li>
+    <li><b>WhatsApp</b><a href="https://wa.me/447704900802">Message Nikki on WhatsApp</a></li>
+    <li><b>Email</b><span class="tbc">Email address</span></li>
+    <li><b>Studio</b>Bere Court Farm, Berkshire, RG8 8HT</li>
+  </ul>
+</div></div></section>
+</main>
+
+<footer><div class="wrap row">
+  <span>© Through the Looking Glass. <span class="tbc">Privacy policy</span> <span class="tbc">Safeguarding policy</span></span>
+  <span>Mock-up by <a href="https://insightsai.uk">InSight Digital</a>. Not a live website.</span>
+</div></footer>
+<div class="mbar"><a class="btn" href="#book">Book a free consultation</a></div>
+<script data-goatcounter="https://insightsai.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
